@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Contratistas Candelaria</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a3e60">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Contratistas Candelaria">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+            padding-bottom: 40px;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        h1 { font-size: 1.8rem; color: #1a3e60; text-align: center; margin-bottom: 8px; }
+        .sub { text-align: center; color: #2c6e9e; margin-bottom: 25px; font-size: 0.9rem; }
+        .card {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .item:last-child { border-bottom: none; }
+        .item-title { font-weight: 500; color: #1f2d3d; font-size: 1rem; flex: 1; }
+        .btn-link {
+            background-color: #1e6f3f;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .btn-link:hover { background-color: #0f5a34; }
+        .checklist-header {
+            background: #e9ecef;
+            padding: 8px 18px;
+            font-weight: bold;
+            color: #0b3b2f;
+            font-size: 0.8rem;
+        }
+        .footer { text-align: center; font-size: 0.7rem; color: #6c757d; margin-top: 30px; }
+
+        /* Banner de instalación */
+        #install-banner {
+            display: none;
+            background: #1a3e60;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        #install-banner p { font-size: 0.85rem; flex: 1; }
+        #install-btn {
+            background: white;
+            color: #1a3e60;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #dismiss-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✅ Checklist Contratista</h1>
+    <div class="sub">Persona Natural · Municipio de Candelaria</div>
+
+    <!-- Banner de instalación -->
+    <div id="install-banner" class="hidden">
+        <p>📲 Instala esta app en tu celular para acceder sin internet</p>
+        <button id="install-btn">Instalar</button>
+        <button id="dismiss-btn">✕</button>
+    </div>
+
+    <div class="card">
+        <div class="checklist-header">📋 DOCUMENTOS OBLIGATORIOS</div>
+
+        <div class="item"><span class="item-title">📄 Hoja de vida SIGEP</span><a href="https://www.sigep.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">🆔 Cédula</span><a href="https://www.registraduria.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">🪖 Libreta Militar (si aplica)</span><a href="https://www.libretamilitar.mil.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">💰 Antecedentes: Contraloría</span><a href="https://www.contraloria.gov.co/control-fiscal/antecedentes-fiscales" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">⚖️ Antecedentes: Procuraduría</span><a href="https://apps.procuraduria.gov.co/adelco/certificados.aspx" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">👮 Antecedentes: Policía judicial</span><a href="https://antecedentes.policia.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">📌 Antecedentes: Medidas correctivas</span><a href="https://srvcnpc.policia.gov.co/PSC/frm_cnp_consulta.aspx" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">⚠️ Antecedentes: Delitos sexuales</span><a href="https://inhabilidades.policia.gov.co:8080/" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">🚺 Antecedentes: REDAM</span><a href="https://www.redam.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Abrir</a></div>
+        <div class="item"><span class="item-title">📜 Declaración juramentada</span><a href="https://www.funcionpublica.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Formato</a></div>
+        <div class="item"><span class="item-title">🎓 Antecedentes profesionales</span><a href="https://www.colombiaaprende.edu.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Validar</a></div>
+        <div class="item"><span class="item-title">🪪 Tarjeta profesional</span><a href="https://www.snies.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Verificar</a></div>
+        <div class="item"><span class="item-title">📚 Certificados académicos</span><a href="https://www.mineducacion.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Info</a></div>
+        <div class="item"><span class="item-title">💼 Certificados laborales</span><a href="https://www.mintrabajo.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Guía</a></div>
+        <div class="item"><span class="item-title">🧾 RUT actualizado</span><a href="https://www.dian.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Descargar</a></div>
+        <div class="item"><span class="item-title">🏠 Declaración Bienes y rentas</span><a href="https://www.dian.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Formato</a></div>
+        <div class="item"><span class="item-title">🏥 Afiliación EPS-PENSIÓN</span><a href="https://www.adres.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Verificar</a></div>
+        <div class="item"><span class="item-title">💰 Pago de seguridad social</span><a href="https://www.mintrabajo.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Calculadora</a></div>
+        <div class="item"><span class="item-title">✅ Constancia de idoneidad</span><a href="https://www.funcionpublica.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Modelo</a></div>
+        <div class="item"><span class="item-title">🏦 Certificación bancaria</span><a href="https://www.sfc.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Info</a></div>
+        <div class="item"><span class="item-title">🩺 Examen médico ocupacional</span><a href="https://www.minsalud.gov.co/" target="_blank" rel="noopener noreferrer" class="btn-link">Requisitos</a></div>
+    </div>
+
+    <div class="footer">
+        Municipio de Candelaria · Valle del Cauca<br>
+        Checklist para contratistas estatales - Persona Natural
+    </div>
+</div>
+
+<script>
+    // Registrar Service Worker
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js');
+        });
+    }
+
+    // Banner de instalación
+    let deferredPrompt;
+    const banner = document.getElementById('install-banner');
+    const installBtn = document.getElementById('install-btn');
+    const dismissBtn = document.getElementById('dismiss-btn');
+
+    window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredPrompt = e;
+        banner.classList.remove('hidden');
+    });
+
+    installBtn.addEventListener('click', async () => {
+        banner.classList.add('hidden');
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+    });
+
+    dismissBtn.addEventListener('click', () => {
+        banner.classList.add('hidden');
+    });
+</script>
+</body>
+</html>
